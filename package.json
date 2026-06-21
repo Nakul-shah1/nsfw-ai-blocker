@@ -1,0 +1,19 @@
+{
+  "name": "nsfw-ai-blocker",
+  "version": "1.0.0",
+  "description": "AI-powered NSFW content blocker for Chrome with WebGPU acceleration",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "dev": "web-ext run --source-dir . --target chromium",
+    "build": "web-ext build --source-dir . --artifacts-dir ./dist",
+    "lint": "eslint src/",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "web-ext": "^7.6.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0"
+  },
+  "dependencies": {}
+}

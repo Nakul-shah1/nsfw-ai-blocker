@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSFW AI Blocker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚫 NSFW Blocker</h1>
+      <div class="toggle-container">
+        <label class="toggle-switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="status-section">
+      <div class="status-item">
+        <span class="status-label">Status</span>
+        <span class="status-value" id="statusText">Active</span>
+      </div>
+    </div>
+
+    <div class="content" id="mainContent">
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-value" id="blockedCount">0</div>
+          <div class="stat-label">Blocked Today</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn btn-primary" id="settingsBtn">
+          ⚙️ Settings
+        </button>
+        <button class="btn btn-secondary" id="whitelistBtn">
+          ✓ Whitelist
+        </button>
+      </div>
+
+      <div class="password-section" id="passwordSection" style="display: none;">
+        <p>This extension is password protected</p>
+        <input type="password" id="passwordInput" placeholder="Enter password">
+        <button class="btn btn-primary" id="unlockBtn">Unlock</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="#" id="openSettings">Manage Settings →</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
