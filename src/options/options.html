@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSFW AI Blocker - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🚫 Settings</h2>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-tab="general">
+          ⚙️ General
+        </button>
+        <button class="nav-item" data-tab="sensitivity">
+          🎚️ Sensitivity
+        </button>
+        <button class="nav-item" data-tab="whitelist">
+          ✓ Whitelist Domains
+        </button>
+        <button class="nav-item" data-tab="keywords">
+          🔍 Keyword Blocking
+        </button>
+        <button class="nav-item" data-tab="security">
+          🔐 Security
+        </button>
+        <button class="nav-item" data-tab="about">
+          ℹ️ About
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- General Settings Tab -->
+      <div class="tab-content active" id="general">
+        <h1>General Settings</h1>
+        
+        <div class="section">
+          <h2>Extension Status</h2>
+          <div class="setting">
+            <label>
+              <input type="checkbox" id="extensionEnabled" checked>
+              <span>Enable NSFW Blocker</span>
+            </label>
+            <p class="description">Turn the extension on or off</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Block Action</h2>
+          <div class="setting">
+            <label>
+              <input type="radio" name="blockAction" value="blur" checked>
+              <span>Blur NSFW Content</span>
+            </label>
+            <p class="description">Blur images and videos containing NSFW content with a visual warning</p>
+          </div>
+          <div class="setting">
+            <label>
+              <input type="radio" name="blockAction" value="remove">
+              <span>Remove NSFW Content</span>
+            </label>
+            <p class="description">Completely remove NSFW images and videos from the page</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Performance</h2>
+          <div class="setting">
+            <label>
+              <input type="checkbox" id="useWebGPU" checked>
+              <span>Use WebGPU Acceleration</span>
+            </label>
+            <p class="description">Enable GPU acceleration for faster processing (if supported by your browser)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Tab -->
+      <div class="tab-content" id="sensitivity">
+        <h1>Sensitivity Control</h1>
+        
+        <div class="section">
+          <h2>Detection Sensitivity</h2>
+          <div class="setting">
+            <label for="sensitivitySlider">Sensitivity Level</label>
+            <div class="slider-container">
+              <input type="range" id="sensitivitySlider" min="0.1" max="0.99" step="0.05" value="0.6">
+              <div class="slider-value">
+                <span id="sensitivityValue">0.60</span> (60%)
+              </div>
+            </div>
+            <p class="description" id="sensitivityDesc">
+              Medium sensitivity - balances detection accuracy with false positives
+            </p>
+          </div>
+
+          <div class="presets">
+            <h3>Quick Presets</h3>
+            <button class="preset-btn" data-sensitivity="0.3">
+              🟢 Low<br><small>Liberal - catches obvious content</small>
+            </button>
+            <button class="preset-btn" data-sensitivity="0.6">
+              🟡 Medium<br><small>Balanced (default)</small>
+            </button>
+            <button class="preset-btn" data-sensitivity="0.8">
+              🔴 High<br><small>Strict - catches more borderline content</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Whitelist Domains Tab -->
+      <div class="tab-content" id="whitelist">
+        <h1>Whitelist Domains</h1>
+        
+        <div class="section">
+          <p class="description">Add domains where you trust the content and want to disable NSFW blocking</p>
+          
+          <div class="input-group">
+            <input type="text" id="domainInput" placeholder="example.com">
+            <button id="addDomainBtn" class="btn btn-primary">Add Domain</button>
+          </div>
+
+          <div id="whitelistContainer" class="list-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Keyword Blocking Tab -->
+      <div class="tab-content" id="keywords">
+        <h1>Keyword-Based Site Blocking</h1>
+        
+        <div class="section">
+          <p class="description">Block entire sites that contain specific keywords in their title, URL, or content</p>
+          
+          <div class="input-group">
+            <input type="text" id="keywordInput" placeholder="e.g., adult, xxx, porn">
+            <button id="addKeywordBtn" class="btn btn-primary">Add Keyword</button>
+          </div>
+
+          <div id="keywordContainer" class="list-container">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Tab -->
+      <div class="tab-content" id="security">
+        <h1>Security Settings</h1>
+        
+        <div class="section">
+          <h2>Password Protection</h2>
+          <div class="setting">
+            <label>
+              <input type="checkbox" id="passwordProtected">
+              <span>Enable Password Protection</span>
+            </label>
+            <p class="description">Require a password to access extension settings and popup</p>
+          </div>
+
+          <div id="passwordSection" style="display: none;">
+            <div class="setting">
+              <label for="passwordInput">Set Password</label>
+              <input type="password" id="passwordInput" placeholder="Enter password (min 4 characters)">
+              <p class="description">Minimum 4 characters recommended</p>
+            </div>
+            <div class="setting">
+              <label for="passwordConfirm">Confirm Password</label>
+              <input type="password" id="passwordConfirm" placeholder="Confirm password">
+            </div>
+            <button id="savePasswordBtn" class="btn btn-primary">Save Password</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Data & Privacy</h2>
+          <div class="setting">
+            <label>
+              <input type="checkbox" id="analyticsEnabled" checked>
+              <span>Send Anonymous Analytics</span>
+            </label>
+            <p class="description">Help improve the extension by sending anonymous usage data</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div class="tab-content" id="about">
+        <h1>About NSFW AI Blocker</h1>
+        
+        <div class="section">
+          <div class="about-content">
+            <h2>Version 1.0.0</h2>
+            <p>An AI-powered Chrome extension that blocks NSFW content with WebGPU acceleration.</p>
+            
+            <h3>Key Features</h3>
+            <ul>
+              <li>AI-powered NSFW detection using nsfwjs</li>
+              <li>WebGPU GPU acceleration for fast processing</li>
+              <li>Adjustable sensitivity levels</li>
+              <li>Domain whitelisting</li>
+              <li>Keyword-based site blocking</li>
+              <li>Password protection</li>
+              <li>Blur or remove NSFW content</li>
+            </ul>
+
+            <h3>Technology</h3>
+            <ul>
+              <li><strong>ML Model:</strong> nsfwjs</li>
+              <li><strong>Acceleration:</strong> WebGPU / WebGL</li>
+              <li><strong>Compatibility:</strong> Chrome 90+, Edge Canary</li>
+            </ul>
+
+            <h3>Privacy</h3>
+            <p>All content filtering happens locally on your device. We don't send any data to external servers.</p>
+
+            <h3>Links</h3>
+            <p>
+              <a href="https://github.com/infinitered/nsfwjs" target="_blank">nsfwjs Documentation</a><br>
+              <a href="https://github.com/Nakul-shah1/nsfw-ai-blocker" target="_blank">GitHub Repository</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>
